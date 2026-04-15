@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://biknmqqtm2jsu"]
+
+[ext_resource type="Texture2D" uid="uid://bmubs6wek4vj2" path="res://AssetBundle/Sprites/ForestBackground.png" id="1_iukft"]
+[ext_resource type="Script" uid="uid://cbhedioyv2w57" path="res://AssetBundle/Script/game.gd" id="1_kldst"]
+[ext_resource type="PackedScene" uid="uid://dq1n43t1qafvl" path="res://Scenes/player.tscn" id="2_gl6un"]
+[ext_resource type="PackedScene" uid="uid://cvb1aps7ge8w2" path="res://Scenes/slime.tscn" id="3_j5yw3"]
+[ext_resource type="FontFile" uid="uid://17xr3q07y4fv" path="res://AssetBundle/Uranus_Pixel_11Px.ttf" id="5_b2bpf"]
+[ext_resource type="AudioStream" uid="uid://dnntxg5b8yn88" path="res://AssetBundle/Audio/GameOver.mp3" id="6_7lihs"]
+[ext_resource type="AudioStream" uid="uid://bq8cxkw8ve4ya" path="res://AssetBundle/Audio/EnemyDeath.mp3" id="7_hurtsnd"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gl6un"]
+normal = Vector2(4.3711363e-08, -1)
+
+[node name="Node2D" type="Node2D" unique_id=194920474 node_paths=PackedStringArray("spawn_timer", "score_label", "game_over_label", "quit_button", "hp_label")]
+y_sort_enabled = true
+script = ExtResource("1_kldst")
+slime_scene = ExtResource("3_j5yw3")
+spawn_timer = NodePath("Timer")
+score_label = NodePath("CanvasLayer/Label")
+game_over_label = NodePath("CanvasLayer/game over label")
+quit_button = NodePath("CanvasLayer/QuitButton")
+hp_label = NodePath("CanvasLayer/HpLabel")
+
+[node name="BG1" type="Sprite2D" parent="." unique_id=487466292]
+z_index = -1
+position = Vector2(-120, 0)
+texture = ExtResource("1_iukft")
+metadata/_edit_lock_ = true
+
+[node name="BG2" type="Sprite2D" parent="." unique_id=310111980]
+z_index = -1
+position = Vector2(120, 0)
+texture = ExtResource("1_iukft")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1057960246]
+zoom = Vector2(2.435, 2.435)
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." unique_id=338802967 instance=ExtResource("2_gl6un")]
+position = Vector2(-217, 100)
+move_speed = 125.0
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1906984358]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D" unique_id=247387676]
+position = Vector2(-1, 134)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D" unique_id=1360938243]
+shape = SubResource("WorldBoundaryShape2D_gl6un")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Node2D" unique_id=1886257004]
+position = Vector2(-1, -133)
+rotation = -3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D2" unique_id=1279742216]
+shape = SubResource("WorldBoundaryShape2D_gl6un")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Node2D" unique_id=1607945615]
+position = Vector2(238, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D3" unique_id=1026066605]
+shape = SubResource("WorldBoundaryShape2D_gl6un")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Node2D" unique_id=435297791]
+position = Vector2(-238, 0)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D4" unique_id=2029334779]
+shape = SubResource("WorldBoundaryShape2D_gl6un")
+
+[node name="Timer" type="Timer" parent="." unique_id=1582650493]
+wait_time = 3.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=624957948]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1626035276]
+offset_left = 16.0
+offset_top = 13.0
+offset_right = 74.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 48
+text = "分数：0
+"
+
+[node name="game over label" type="Label" parent="CanvasLayer" unique_id=1463833714]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -246.5
+offset_top = -101.5
+offset_right = 246.5
+offset_bottom = 101.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0.36078432, 0.54509807, 0.23529412, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 60
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 100
+text = "GAME OVER
+"
+
+[node name="HpLabel" type="Label" parent="CanvasLayer" unique_id=222333444]
+offset_left = 16.0
+offset_top = 55.0
+offset_right = 160.0
+offset_bottom = 104.0
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 48
+text = "❤ 5"
+
+[node name="QuitButton" type="Button" parent="CanvasLayer" unique_id=111222333]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 50.0
+grow_horizontal = 0
+text = "退出游戏"
+theme_override_fonts/font = ExtResource("5_b2bpf")
+theme_override_font_sizes/font_size = 18
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=703509764]
+stream = ExtResource("6_7lihs")
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=333444555]
+stream = ExtResource("7_hurtsnd")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/QuitButton" to="." method="_on_quit_button_pressed"]

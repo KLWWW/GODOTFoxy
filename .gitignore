@@ -1,0 +1,20 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+# 彻底排除编译产物文件夹（核心！）
+build/
+bin/
+# 排除可执行文件/动态链接库
+*.exe
+*.dll
+*.so
+*.dylib
+# Godot 自动生成的缓存文件（不需要提交）
+.import/
+*.import
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+# 日志/临时文件
+*.log
+*.tmp
